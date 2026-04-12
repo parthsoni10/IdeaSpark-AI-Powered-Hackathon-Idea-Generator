@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Idea Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 16px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 24px;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar-brand i {
+            font-size: 28px;
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white !important;
+        }
+
+        .navbar-nav .nav-link i {
+            margin-right: 6px;
+        }
+
+        .user-info {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-right: 12px;
+            font-weight: 500;
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(255,255,255,0.05)"/></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        /* Card Styles */
+        .config-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 32px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .config-card h5 {
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 24px;
+            font-size: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-generate {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-weight: 600;
+            font-size: 16px;
+            color: white;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+            color: white;
+        }
+
+        /* Ideas Container */
+        .ideas-container {
+            margin-top: 24px;
+        }
+
+        .idea-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 28px;
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .idea-card h5 {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .idea-card p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .idea-card ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .idea-card ul li {
+            color: #4b5563;
+            font-size: 13px;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .btn-discuss {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-discuss:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .spinner-border {
+            width: 50px;
+            height: 50px;
+            color: #667eea;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            color: #d1d5db;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h4 {
+            color: #6b7280;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #9ca3af;
+        }
+
+        /* Agentic progress stages */
+        .progress-stages {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 40px 20px;
+        }
+        .progress-stage {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            min-width: 280px;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+        .progress-stage.active {
+            opacity: 1;
+            border: 2px solid #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+        .progress-stage i {
+            color: #667eea;
+            width: 24px;
+        }
+        /* Agentic result card */
+        .agentic-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-top: 0;
+        }
+        .agentic-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .agentic-header h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .agentic-scores {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .score-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .agentic-body {
+            padding: 2rem;
+        }
+        .agentic-section {
+            margin-bottom: 2rem;
+        }
+        .agentic-section h4 {
+            color: #667eea;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .agentic-section p, .agentic-section ul {
+            color: #4b5563;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .agentic-verdict {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 1rem 1.25rem;
+            border-radius: 0 12px 12px 0;
+            font-weight: 500;
+            color: #166534;
+        }
+        .mode-toggle {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        .mode-btn.active {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+
+        .idea-reveal {
+            opacity: 0;
+            transform: translateY(12px);
+            animation: ideaReveal 0.35s ease-out forwards;
+        }
+        @keyframes ideaReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .agentic-card.idea-reveal { animation-duration: 0.4s; }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .config-card {
+                margin-top: -40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="/home">
+                <i class="fas fa-lightbulb"></i>
+                IdeaSpark
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/home">
+                            <i class="fas fa-home"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/chat-history">
+                            <i class="fas fa-history"></i>Chat History
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="user-info">
+                        <i class="fas fa-user me-2"></i><%= userName %>
+                    </span>
+                    <button class="btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="hero-title">Transform Ideas into Reality</h1>
+            <p class="hero-subtitle">Generate innovative hackathon project ideas powered by AI</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="row g-4">
+            <!-- Configuration Panel -->
+            <div class="col-lg-4">
+                <div class="config-card">
+                    <h5><i class="fas fa-sliders-h me-2"></i>Configure Your Idea</h5>
+                    <div class="mode-toggle">
+                        <button type="button" class="mode-btn active" id="btnAgentic" onclick="setMode('agentic')">
+                            <i class="fas fa-robot me-1"></i> Agentic
+                        </button>
+                        <button type="button" class="mode-btn" id="btnClassic" onclick="setMode('classic')">
+                            <i class="fas fa-bolt me-1"></i> Classic
+                        </button>
+                    </div>
+                    <p class="text-muted small mb-2">Agentic: 1 refined, evaluated idea. Classic: 4 quick ideas.</p>
+                    <div class="mb-3">
+                        <label class="form-label">Main Concept/Prompt</label>
+                        <textarea id="userPrompt" class="form-control" rows="3" 
+                            placeholder="e.g., A fitness app or a budget tracker..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tech Stack</label>
+                        <input type="text" id="stack" class="form-control" 
+                            placeholder="e.g., MERN, Python/Django">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Duration</label>
+                            <select id="duration" class="form-select">
+                                <option value="weekend">Weekend</option>
+                                <option value="1-week">1 Week</option>
+                                <option value="1-month">1 Month</option>
+                            </select>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Difficulty</label>
+                            <select id="difficulty" class="form-select">
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button onclick="generateIdeas()" class="btn-generate">
+                        <i class="fas fa-magic me-2"></i>Generate Ideas
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ideas Display -->
+            <div class="col-lg-8">
+                <div class="ideas-container">
+                    <div id="loading" class="d-none">
+                        <div class="progress-stages" id="progressStages">
+                            <div class="progress-stage" data-stage="1">
+                                <i class="fas fa-cog fa-spin"></i>
+                                <span>Generating core idea…</span>
+                            </div>
+                            <div class="progress-stage" data-stage="2">
+                                <i class="fas fa-exchange-alt"></i>
+                                <span>Switching to evaluator…</span>
+                            </div>
+                            <div class="progress-stage" data-stage="3">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Analyzing feasibility and impact…</span>
+                            </div>
+                            <div class="progress-stage" data-stage="4">
+                                <i class="fas fa-check-double"></i>
+                                <span>Finalizing agent-approved idea…</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ideasContainer">
+                        <div class="empty-state">
+                            <i class="fas fa-lightbulb"></i>
+                            <h4>Ready to Innovate?</h4>
+                            <p>Fill out the form to generate amazing hackathon ideas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentMode = 'agentic';
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.getElementById('btnAgentic').classList.toggle('active', mode === 'agentic');
+            document.getElementById('btnClassic').classList.toggle('active', mode === 'classic');
+        }
+
+        function escapeHtml(text) {
+            if (text == null) return '';
+            const div = document.createElement('div');
+            div.textContent = String(text);
+            return div.innerHTML;
+        }
+
+        function startProgressAnimation() {
+            const stages = document.querySelectorAll('.progress-stage');
+            let idx = 0;
+            stages.forEach((s, i) => s.classList.remove('active'));
+            const interval = setInterval(() => {
+                stages.forEach((s, i) => s.classList.toggle('active', i === idx));
+                idx = (idx + 1) % stages.length;
+            }, 800);
+            return () => clearInterval(interval);
+        }
+
+        async function generateIdeas() {
+            const container = document.getElementById('ideasContainer');
+            const loading = document.getElementById('loading');
+            const prompt = document.getElementById('userPrompt').value.trim();
+            const stack = document.getElementById('stack').value;
+            const duration = document.getElementById('duration').value;
+            const difficulty = document.getElementById('difficulty').value;
+
+            if (!prompt) {
+                alert("Please enter a concept or prompt first!");
+                return;
+            }
+
+            container.innerHTML = '';
+            loading.classList.remove('d-none');
+            const stopProgress = startProgressAnimation();
+
+            try {
+                const endpoint = currentMode === 'agentic' ? '/api/generate-ideas-agentic' : '/api/generate-ideas';
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userPrompt: prompt, stack, duration, difficulty })
+                });
+                const data = await res.json();
+                stopProgress();
+                loading.classList.add('d-none');
+
+                if (!res.ok) {
+                    container.innerHTML = `
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            <strong>Error:</strong> ${escapeHtml(data.error || 'Request failed')}
+                        </div>`;
+                    return;
+                }
+
+                if (currentMode === 'agentic' && data.idea) {
+                    sessionStorage.setItem('lastIdeas', JSON.stringify([{ ...data.idea, title: data.idea.idea_title }]));
+                    renderAgenticResult(data);
+                } else if (data.ideas && data.ideas.length > 0) {
+                    sessionStorage.setItem('lastIdeas', JSON.stringify(data.ideas));
+                    renderIdeas(data.ideas);
+                } else {
+                    container.innerHTML = `
+                        <div class="alert alert-warning">
+                            <i class="fas fa-info-circle me-2"></i>
+                            No ideas returned. Try again with different parameters.
+                        </div>`;
+                }
+            } catch (error) {
+                stopProgress?.();
+                loading.classList.add('d-none');
+                container.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        <strong>Error:</strong> ${escapeHtml(error.message)}
+                    </div>`;
+            }
+        }
+
+        function renderAgenticResult(data) {
+            const container = document.getElementById('ideasContainer');
+            const i = data.idea;
+            const e = data.evaluation || {};
+            const ev = (v) => v != null ? v : '-';
+
+            const html = `
+                <div class="agentic-card">
+                    <div class="agentic-header">
+                        <h2>${escapeHtml(i.idea_title)}</h2>
+                        <p class="mb-0 opacity-90">${escapeHtml(i.proposed_solution)}</p>
+                        <div class="agentic-scores">
+                            <span class="score-badge">Novelty: ${ev(e.novelty_score)}/10</span>
+                            <span class="score-badge">Feasibility: ${ev(e.feasibility_score)}/10</span>
+                            <span class="score-badge">Impact: ${ev(e.impact_score)}/10</span>
+                            <span class="score-badge">Overall: ${ev(e.overall_score)}/10</span>
+                        </div>
+                    </div>
+                    <div class="agentic-body">
+                        <div class="agentic-section">
+                            <h4><i class="fas fa-exclamation-triangle"></i> Problem</h4>
+                            <p>${escapeHtml(i.problem_statement)}</p>
+                        </div>
+                        <div class="agentic-section">
+                            <h4><i class="fas fa-star"></i> Key Features</h4>
+                            <ul class="mb-0">
+                                ${(i.key_features || []).map(f => `<li>${escapeHtml(f)}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="agentic-section">
+                            <h4><i class="fas fa-users"></i> Target Users</h4>
+                            <p>${escapeHtml(i.target_users)}</p>
+                        </div>
+                        <div class="agentic-section">
+                            <h4><i class="fas fa-code"></i> Tech Stack</h4>
+                            <p>${(i.tech_stack || []).join(' • ')}</p>
+                        </div>
+                        ${(e.strengths && e.strengths.length) ? `
+                        <div class="agentic-section">
+                            <h4><i class="fas fa-thumbs-up"></i> Strengths</h4>
+                            <ul class="mb-0">
+                                ${e.strengths.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+                            </ul>
+                        </div>` : ''}
+                        ${(e.final_verdict) ? `
+                        <div class="agentic-section">
+                            <h4><i class="fas fa-gavel"></i> Verdict</h4>
+                            <div class="agentic-verdict">${escapeHtml(e.final_verdict)}</div>
+                        </div>` : ''}
+                        <div class="d-flex gap-2 mt-3">
+                            <button class="btn-discuss" data-title="${escapeHtml(i.idea_title)}" data-source="agentic" data-reason="${escapeHtml((e.final_verdict || ''))}" onclick="discussIdeaBtn(this)" style="flex:1;">
+                                <i class="fas fa-comments me-2"></i>Discuss Further
+                            </button>
+                            <a href="/idea/${encodeURIComponent(i.idea_title)}/build" class="btn-discuss" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;">
+                                <i class="fas fa-tools me-2"></i>Build
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html.replace('class="agentic-card"', 'class="agentic-card idea-reveal"');
+        }
+
+        function renderIdeas(ideas) {
+            const container = document.getElementById('ideasContainer');
+            container.innerHTML = '<div class="row g-4" id="ideasRow"></div>';
+            const row = document.getElementById('ideasRow');
+            const STAGGER_MS = 350;
+
+            ideas.forEach((idea, idx) => {
+                const title = idea.title || idea.idea_title;
+                const desc = idea.description || idea.proposed_solution || '';
+                const features = idea.features || idea.key_features || [];
+                const reason = idea.recommended_reason || '';
+                const cardHtml = `
+                    <div class="idea-card idea-reveal">
+                        <h5>${escapeHtml(title)}</h5>
+                        <p>${escapeHtml(desc)}</p>
+                        <ul>
+                            ${features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
+                        </ul>
+                        <button class="btn-discuss" data-title="${escapeHtml(title)}" data-source="classic" data-reason="${escapeHtml(reason)}" onclick="discussIdeaBtn(this)">
+                            <i class="fas fa-comments me-2"></i>Discuss Further
+                        </button>
+                    </div>
+                `;
+                setTimeout(() => {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-6';
+                    col.innerHTML = cardHtml;
+                    row.appendChild(col);
+                }, idx * STAGGER_MS);
+            });
+        }
+
+        function discussIdeaBtn(btn) {
+            const title = btn.getAttribute('data-title') || '';
+            const source = btn.getAttribute('data-source') || 'classic';
+            const reason = btn.getAttribute('data-reason') || '';
+            try {
+                const lastIdeas = JSON.parse(sessionStorage.getItem('lastIdeas') || '[]');
+                const idea = lastIdeas.find(i => (i.title || i.idea_title) === title) || {};
+                sessionStorage.setItem('currentIdea', JSON.stringify({ title, ...idea }));
+            } catch (e) {}
+            const params = new URLSearchParams();
+            if (source) params.set('source', source);
+            if (reason) params.set('reason', reason);
+            const q = params.toString() ? '?' + params.toString() : '';
+            window.location.href = `/idea/${encodeURIComponent(title)}${q}`;
+        }
+
+        async function logout() {
+            try {
+                await fetch('/api/logout', { method: 'POST' });
+                window.location.href = '/login';
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

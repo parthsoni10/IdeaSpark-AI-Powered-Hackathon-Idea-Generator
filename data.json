@@ -1,0 +1,70 @@
+{
+    "cats":{
+        "name":"cat",
+        "follows": 5,
+        "following": 3,
+        "posts": [
+            {
+                "image":"https://placekitten.com/200/300",
+                "likes": 120,
+                "comments": 15
+            } ,
+            {
+                "image":"https://placekitten.com/250/350",
+                "likes": 90,
+                "comments": 10
+            } , 
+            {
+                "image":"https://placekitten.com/300/400",
+                "likes": 150,
+                "comments": 20
+            }
+        ] 
+    },
+
+    "dogs":{
+        "name":"dog",
+        "follows": 8,
+        "following": 6,
+        "posts": [
+            {
+                "image":"https://placedog.net/200/300",
+                "likes": 200,
+                "comments": 25
+            } ,
+            {
+                "image":"https://placedog.net/250/350",
+                "likes": 180,
+                "comments": 30
+            } , 
+            {
+                "image":"https://placedog.net/300/400",
+                "likes": 220,
+                "comments": 35
+            }
+        ] 
+    },
+
+    "cows":{
+        "name":"cow",
+        "follows": 4,
+        "following": 2,
+        "posts": [
+            {
+                "image":"https://placecow.com/200/300",
+                "likes": 80,
+                "comments": 5
+            } ,
+            {
+                "image":"https://placecow.com/250/350",
+                "likes": 70,
+                "comments": 8
+            } , 
+            {
+                "image":"https://placecow.com/300/400",
+                "likes": 90,
+                "comments": 12
+            }
+        ] 
+    }
+}
